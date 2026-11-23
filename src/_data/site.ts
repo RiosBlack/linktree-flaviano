@@ -13,7 +13,7 @@ export const site = {
     "Fale com a gente pelo WhatsApp, acesse o suporte e encontre as lojas.",
   headline: "Clique e fale com a gente agora mesmo",
   bannerAlt: "Banner principal",
-  whatsappUrl: "https://w.app/flavianomoveis",
+  whatsappUrl: "https://wa.me/5575983688985",
   instagramProfileUrl: "https://www.instagram.com/flavianomoveis/",
   salesEyebrow: "Mais procurado",
   salesTitle: "Compre pelo WhatsApp",

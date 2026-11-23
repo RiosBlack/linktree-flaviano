@@ -73,3 +73,4 @@ Edite `src/_data/site.ts`.
 - [2026-10-29 — CNPJ e endereços das lojas](changelogs/2026-10-29-cnpj-enderecos-lojas.md)
 - [2026-10-29 — brasões das cidades](changelogs/2026-10-29-brasoes-cidades.md)
 - [2026-10-29 — lojas no Google Maps](changelogs/2026-10-29-lojas-google-maps.md)
+- [2026-11-23 — link direto do WhatsApp](changelogs/2026-11-23-whatsapp-link-direto.md)
