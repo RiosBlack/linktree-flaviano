@@ -1,6 +1,7 @@
 ---
 import WhatsappIcon from './WhatsappIcon.astro';
-import { offersLink, salesLink, site, supportLink } from '../_data/site';
+import ReviewModal from './ReviewModal.astro';
+import { followLink, offersLink, salesLink, site, supportLink } from '../_data/site';
 
 const external = {
   target: '_blank',
@@ -36,6 +37,38 @@ const external = {
       </div>
     )
   }
+
+  {
+    followLink && (
+      <a class="card card-follow" href={followLink} {...external}>
+        <span class="icon icon-instagram" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+        </span>
+        <span class="copy">
+          <span class="card-title">{site.followTitle}</span>
+          <span class="card-sub">{site.followSubtitle}</span>
+        </span>
+        <span class="chevron" aria-hidden="true">›</span>
+      </a>
+    )
+  }
+
+  <button class="card card-review" type="button" data-review-open aria-haspopup="dialog">
+    <span class="icon icon-accent" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M12 2.5l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.4l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95z" />
+      </svg>
+    </span>
+    <span class="copy">
+      <span class="card-title">{site.reviewTitle}</span>
+      <span class="card-sub">{site.reviewSubtitle}</span>
+    </span>
+    <span class="chevron" aria-hidden="true">›</span>
+  </button>
 
   {
     supportLink ? (
@@ -107,3 +140,5 @@ const external = {
     )
   }
 </section>
+
+<ReviewModal />

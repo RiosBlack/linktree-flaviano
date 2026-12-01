@@ -3,6 +3,8 @@ export type Store = {
   address: string;
   city: string;
   cep?: string;
+  /** ID do local no Google Maps (começa com ChIJ...). Abre direto a tela de avaliação. */
+  placeId?: string;
   crest: string;
   crestAlt: string;
 };
@@ -15,6 +17,12 @@ export const site = {
   bannerAlt: "Banner principal",
   whatsappUrl: "https://wa.me/5575983688985",
   instagramProfileUrl: "https://www.instagram.com/flavianomoveis/",
+  followTitle: "Siga no Instagram",
+  followSubtitle: "@flavianomoveis",
+  reviewTitle: "Avalie-nos",
+  reviewSubtitle: "Conte como foi sua experiência na nossa loja",
+  reviewModalTitle: "Qual loja você quer avaliar?",
+  reviewModalHint: "Escolha a loja e você vai direto para a avaliação no Google Maps.",
   salesEyebrow: "Mais procurado",
   salesTitle: "Compre pelo WhatsApp",
   supportTitle: "Central de assistência e suporte",
@@ -25,6 +33,7 @@ export const site = {
   stores: [
     {
       title: "Loja Valente",
+      placeId: "ChIJyyMfbjYNEwcRlbOIrKnkYqw",
       address: "Rua Landulfo Alvez, 114, Centro",
       city: "Valente, BA",
       crest: "/images/brasoes/valente.png",
@@ -32,6 +41,7 @@ export const site = {
     },
     {
       title: "Loja Retiro",
+      placeId: "ChIJHz3Zzt9zEwcRViCR4IsqL_o",
       address: "Praça 27 de julho, 279, Centro",
       city: "Retirolândia, BA",
       crest: "/images/brasoes/retirolandia.png",
@@ -39,6 +49,7 @@ export const site = {
     },
     {
       title: "Loja Santa Luz 1",
+      placeId: "ChIJcdsHmyEHEwcRVyUrX-a3vs0",
       address: "Rua Gastão Pedreira, 80, Centro",
       city: "Santaluz, BA",
       crest: "/images/brasoes/santaluz.png",
@@ -60,6 +71,7 @@ export const site = {
     },
     {
       title: "Loja Santo Antônio",
+      placeId: "ChIJJX8SraxpEwcRkaoBpNvSPoc",
       address:
         "Rua José Neves Oliveira, Distrito Santo Antônio - São Domingos BA",
       city: "São Domingos, BA",
@@ -133,6 +145,21 @@ export function createInstagramStoriesLink(value: string): string | null {
   }
 }
 
+export function createInstagramProfileLink(value: string): string | null {
+  const stories = createInstagramStoriesLink(value);
+  if (!stories) return null;
+  return stories.replace("/stories/", "/");
+}
+
+export function createGoogleReviewLink(placeId: string): string | null {
+  const trimmed = placeId.trim();
+  if (!/^[A-Za-z0-9_-]{10,200}$/.test(trimmed)) return null;
+
+  const url = new URL("/local/writereview", "https://search.google.com");
+  url.searchParams.set("placeid", trimmed);
+  return url.toString();
+}
+
 export function createGoogleMapsLink(query: string): string | null {
   const trimmed = query.trim().replace(/\s+/g, " ");
   if (!trimmed || trimmed.length > 240 || /[\u0000-\u001f<>]/.test(trimmed))
@@ -147,7 +174,14 @@ export function createGoogleMapsLink(query: string): string | null {
 export const salesLink = createWhatsappLink(site.whatsappUrl);
 export const supportLink = createWhatsappLink(site.whatsappUrl);
 export const offersLink = createInstagramStoriesLink(site.instagramProfileUrl);
-export const stores = site.stores.map((store) => ({
-  ...store,
-  mapsLink: createGoogleMapsLink(`${store.address}, ${store.city}`),
-}));
+export const followLink = createInstagramProfileLink(site.instagramProfileUrl);
+export const stores = site.stores.map((store) => {
+  const mapsLink = createGoogleMapsLink(`${store.address}, ${store.city}`);
+  return {
+    ...store,
+    mapsLink,
+    // Sem placeId, cai na busca do Maps da loja (a aba de avaliações fica a um toque).
+    reviewLink:
+      (store.placeId && createGoogleReviewLink(store.placeId)) || mapsLink,
+  };
+});

@@ -62,7 +62,9 @@ Edite `src/_data/site.ts`.
 
 - `whatsappUrl`: link do botão flutuante, de compra e da assistência
 - `instagramProfileUrl`: perfil do Instagram; o clique abre os stories
-- `stores`: nome, endereço, cidade (usada só na busca do mapa) e CEP de cada loja
+- `stores`: nome, endereço, cidade (usada só na busca do mapa), CEP e `placeId` (opcional) de cada loja
+- `placeId`: ID do local no Google Maps; com ele o modal “Avalie-nos” abre direto a tela de avaliação. Sem ele, abre a loja no Maps
+- `followTitle`, `reviewTitle` e textos do modal: botões “Siga no Instagram” e “Avalie-nos”
 - `legalName`, `cnpj` e `coverage`: rodapé
 
 ## Changelog
@@ -74,3 +76,4 @@ Edite `src/_data/site.ts`.
 - [2026-10-29 — brasões das cidades](changelogs/2026-10-29-brasoes-cidades.md)
 - [2026-10-29 — lojas no Google Maps](changelogs/2026-10-29-lojas-google-maps.md)
 - [2026-11-23 — link direto do WhatsApp](changelogs/2026-11-23-whatsapp-link-direto.md)
+- [2026-12-01 — Siga no Instagram e Avalie-nos](changelogs/2026-12-01-instagram-avaliacao.md)
