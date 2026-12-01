@@ -629,3 +629,120 @@ a {
     transition: none !important;
   }
 }
+
+/* Siga no Instagram e Avalie-nos */
+button.card {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.card-follow {
+  border-color: hsl(330 80% 60% / 0.5);
+}
+
+.card-follow:hover {
+  border-color: hsl(330 80% 60%);
+}
+
+.icon-instagram {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  color: white;
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7);
+}
+
+.card-review {
+  border-color: hsl(var(--accent) / 0.55);
+}
+
+.card-review:hover {
+  border-color: hsl(var(--accent));
+}
+
+.review-modal {
+  width: min(calc(100% - 2rem), 26rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  color: hsl(var(--foreground));
+  background: hsl(0 0% 100% / 0.97);
+  box-shadow: var(--shadow-glow-primary);
+  overflow: auto;
+}
+
+.review-modal::backdrop {
+  background: hsl(222 90% 15% / 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.review-modal[open] {
+  animation: modal-in 0.25s var(--ease);
+}
+
+.review-panel {
+  position: relative;
+  padding: 1.5rem 1.25rem 1.25rem;
+}
+
+.review-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  color: hsl(var(--muted-foreground));
+  background: transparent;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.review-close:hover {
+  background: hsl(var(--primary) / 0.1);
+}
+
+.review-title {
+  margin: 0 2rem 0.35rem 0;
+  color: hsl(var(--primary));
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.review-hint {
+  margin: 0 0 1rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.review-modal .store {
+  align-items: center;
+  text-decoration: none;
+}
+
+.review-star {
+  flex-shrink: 0;
+  color: hsl(var(--accent));
+  font-size: 1.4rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}

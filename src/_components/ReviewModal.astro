@@ -1,0 +1,52 @@
+---
+import { site, stores } from '../_data/site';
+
+const external = {
+  target: '_blank',
+  rel: 'noopener noreferrer',
+};
+---
+
+<dialog class="review-modal" id="review-modal" aria-labelledby="review-modal-title">
+  <div class="review-panel">
+    <button class="review-close" type="button" data-review-close aria-label="Fechar">×</button>
+    <h2 class="review-title" id="review-modal-title">{site.reviewModalTitle}</h2>
+    <p class="review-hint">{site.reviewModalHint}</p>
+    <div class="review-list">
+      {
+        stores.map((store) =>
+          store.reviewLink ? (
+            <a class="store" href={store.reviewLink} {...external}>
+              <img class="crest" src={store.crest} alt="" width="64" height="64" />
+              <span class="store-copy">
+                <span class="store-title">{store.title}</span>
+                <span class="store-address">{store.address}</span>
+              </span>
+              <span class="review-star" aria-hidden="true">★</span>
+              <span class="sr-only">Avaliar no Google Maps</span>
+            </a>
+          ) : null,
+        )
+      }
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const modal = document.getElementById('review-modal') as HTMLDialogElement | null;
+  if (modal) {
+    document.querySelectorAll('[data-review-open]').forEach((button) => {
+      button.addEventListener('click', () => modal.showModal());
+    });
+    modal.querySelectorAll('[data-review-close]').forEach((button) => {
+      button.addEventListener('click', () => modal.close());
+    });
+    // Clique no fundo escuro fecha o modal.
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.close();
+    });
+    modal.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) modal.close();
+    });
+  }
+</script>
