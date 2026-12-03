@@ -77,3 +77,4 @@ Edite `src/_data/site.ts`.
 - [2026-10-29 — lojas no Google Maps](changelogs/2026-10-29-lojas-google-maps.md)
 - [2026-11-23 — link direto do WhatsApp](changelogs/2026-11-23-whatsapp-link-direto.md)
 - [2026-12-01 — Siga no Instagram e Avalie-nos](changelogs/2026-12-01-instagram-avaliacao.md)
+- [2026-12-03 — logo do Google e modal mais robusto](changelogs/2026-12-03-logo-google-modal.md)

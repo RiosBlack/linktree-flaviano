@@ -35,18 +35,31 @@ const external = {
 <script>
   const modal = document.getElementById('review-modal') as HTMLDialogElement | null;
   if (modal) {
-    document.querySelectorAll('[data-review-open]').forEach((button) => {
-      button.addEventListener('click', () => modal.showModal());
+    const openModal = () => {
+      // Navegadores embutidos mais antigos não têm showModal(); abre mesmo assim.
+      if (typeof modal.showModal === 'function') {
+        try {
+          modal.showModal();
+          return;
+        } catch {
+          // já aberto ou sem suporte: cai no fallback
+        }
+      }
+      modal.setAttribute('open', '');
+    };
+    const closeModal = () => {
+      if (typeof modal.close === 'function') modal.close();
+      else modal.removeAttribute('open');
+    };
+
+    // Delegação: funciona mesmo que o botão seja recriado.
+    document.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('[data-review-open]')) openModal();
     });
-    modal.querySelectorAll('[data-review-close]').forEach((button) => {
-      button.addEventListener('click', () => modal.close());
-    });
-    // Clique no fundo escuro fecha o modal.
     modal.addEventListener('click', (event) => {
-      if (event.target === modal) modal.close();
-    });
-    modal.addEventListener('click', (event) => {
-      if ((event.target as HTMLElement).closest('a')) modal.close();
+      const target = event.target as HTMLElement;
+      // Fundo escuro, botão fechar ou clique em uma loja fecham o modal.
+      if (target === modal || target.closest('[data-review-close], a')) closeModal();
     });
   }
 </script>

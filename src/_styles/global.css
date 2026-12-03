@@ -654,6 +654,19 @@ button.card {
   background: linear-gradient(45deg, #f9ce34, #ee2a7b 55%, #6228d7);
 }
 
+.icon-google {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.85rem;
+  background: white;
+  border: 1px solid hsl(var(--border));
+}
+
+.icon-google svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
 .card-review {
   border-color: hsl(var(--accent) / 0.55);
 }
